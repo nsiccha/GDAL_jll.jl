@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/GDAL_jll.jl",
+    "ref": "dogfood",
+    "sha": "c03f386a5f1a852a7c7fa34e709fa1b64a71e628"
+  },
+  "upstream": {
+    "repo": "JuliaBinaryWrappers/GDAL_jll.jl",
+    "ref": "main",
+    "sha": "353fc6a921493dd01e4309cf329e7b6d7f6264b6"
+  },
+  "problems": [
+    {
+      "id": "native",
+      "title": "Use GDAL with XML2 2.15 and HDF4_jll 5",
+      "summary": "The registered 305.1300.401 build still requires XML2 2.13 and HDF4_jll 4. The rebuild also uses matching database and data format libraries. The fork supplies 305.1300.302+0 for Linux x86_64 only. General lists 305.1300.401+0.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "b28c0c6c7540ae6c26492a32170f396a8aa39c87"
+        ],
+        "commits": []
+      },
+      "depends_on": [
+        "nsiccha/Yggdrasil#gdal",
+        "nsiccha/Arrow_jll.jl#native",
+        "nsiccha/HDF5_jll.jl#native",
+        "nsiccha/NetCDF_jll.jl#native",
+        "nsiccha/LibPQ_jll.jl#native"
+      ],
+      "requires": [
+        {
+          "name": "Arrow_jll",
+          "repo": "nsiccha/Arrow_jll.jl",
+          "sha": "9f22313194802fd3d0a71fc583d6c7f7eb9616a1",
+          "why": "Matching native dependency for GDAL.",
+          "build": "24.0.1+0"
+        },
+        {
+          "name": "HDF5_jll",
+          "repo": "nsiccha/HDF5_jll.jl",
+          "sha": "8030d7878a919e923e226cbf23f69195e5c4b5dd",
+          "why": "Matching native dependency for GDAL.",
+          "build": "2.3.1+0"
+        },
+        {
+          "name": "NetCDF_jll",
+          "repo": "nsiccha/NetCDF_jll.jl",
+          "sha": "2901d1aaa90cb68f96bf32a2053ac95783e7ad72",
+          "why": "Matching native dependency for GDAL.",
+          "build": "401.1000.103+0"
+        },
+        {
+          "name": "LibPQ_jll",
+          "repo": "nsiccha/LibPQ_jll.jl",
+          "sha": "5cd7b22b0524b862d722b059ccad8831afc1e2cb",
+          "why": "Matching native dependency for GDAL.",
+          "build": "16.14.1+0"
+        }
+      ],
+      "validation": [
+        {
+          "base": "b28c0c6c7540ae6c26492a32170f396a8aa39c87",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load GDAL_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "GDAL_jll 305.1300.302+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
