@@ -1,11 +1,11 @@
 [[GDAL]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "b3251c24df4db5c3923c968e7dab555e2ae6f3de"
+git-tree-sha1 = "54670dc32101d327729828d861ffe66f33454a09"
 libc = "glibc"
 mpi = "mpich"
 os = "linux"
 
     [[GDAL.download]]
-    sha256 = "e2d69ade680b6d99552165cb551e4a33c4e98f7b638ad65c93bc313fc3a6adeb"
-    url = "https://github.com/nsiccha/GDAL_jll.jl/releases/download/dogfood-GDAL-v305.1300.302/GDAL.v305.1300.302.x86_64-linux-gnu-cxx11-mpi+mpich.tar.gz"
+    sha256 = "28386a73409f0ca8b3e1294805a69f933f718b91c0eec5d12a46bdc99cc29b9f"
+    url = "https://github.com/nsiccha/GDAL_jll.jl/releases/download/dogfood-GDAL-v305.1300.402/GDAL.v305.1300.402.x86_64-linux-gnu-cxx11-mpi+mpich.tar.gz"
